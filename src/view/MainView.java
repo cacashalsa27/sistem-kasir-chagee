@@ -1,4 +1,3 @@
-
 package view;
 
 import javax.swing.*;
@@ -16,7 +15,7 @@ public class MainView extends JFrame {
 
     public MainView() {
 
-        setTitle("CHANGEÉ - Sistem Kasir");
+        setTitle("CHAGEE - Sistem Kasir");
         setSize(1200, 750);
         setMinimumSize(new Dimension(1000, 650));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -35,17 +34,19 @@ public class MainView extends JFrame {
         sidebar.setBackground(warnaSidebar);
         sidebar.setLayout(new BorderLayout());
 
-        JLabel logo = new JLabel("CHANGEÉ POS");
+        JLabel logo = new JLabel("CHAGEE POS");
         logo.setFont(new Font("Arial", Font.BOLD, 23));
         logo.setForeground(Color.WHITE);
         logo.setBorder(BorderFactory.createEmptyBorder(
-                35, 20, 30, 10));
+                35, 20, 30, 10
+        ));
 
         JPanel menu = new JPanel();
         menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
         menu.setBackground(warnaSidebar);
         menu.setBorder(BorderFactory.createEmptyBorder(
-        5, 10, 10, 10));
+                5, 10, 10, 10
+        ));
 
         tambahMenu(menu, "Dashboard", "Dashboard");
         tambahMenu(menu, "Penjualan", "Penjualan");
@@ -71,7 +72,8 @@ public class MainView extends JFrame {
         JPanel bagianBawah = new JPanel(new BorderLayout());
         bagianBawah.setBackground(warnaSidebar);
         bagianBawah.setBorder(BorderFactory.createEmptyBorder(
-                10, 10, 20, 10));
+                10, 10, 20, 10
+        ));
 
         bagianBawah.add(logout, BorderLayout.NORTH);
 
@@ -82,7 +84,11 @@ public class MainView extends JFrame {
         add(sidebar, BorderLayout.WEST);
     }
 
-    private void tambahMenu(JPanel panel, String teks, String halaman) {
+    private void tambahMenu(
+            JPanel panel,
+            String teks,
+            String halaman
+    ) {
 
         JButton tombol = buatTombol(teks);
 
@@ -108,28 +114,30 @@ public class MainView extends JFrame {
 
     private JButton buatTombol(String teks) {
 
-    JButton tombol = new JButton(teks);
+        JButton tombol = new JButton(teks);
 
-    tombol.setFont(new Font("Arial", Font.PLAIN, 14));
-    tombol.setForeground(Color.WHITE);
-    tombol.setBackground(warnaSidebar);
+        tombol.setFont(new Font("Arial", Font.PLAIN, 14));
+        tombol.setForeground(Color.WHITE);
+        tombol.setBackground(warnaSidebar);
 
-    tombol.setHorizontalAlignment(SwingConstants.LEFT);
+        tombol.setHorizontalAlignment(SwingConstants.LEFT);
 
-    tombol.setBorder(BorderFactory.createEmptyBorder(
-            9, 15, 9, 10));
+        tombol.setBorder(BorderFactory.createEmptyBorder(
+                9, 15, 9, 10
+        ));
 
-    tombol.setMaximumSize(new Dimension(
-            Integer.MAX_VALUE, 42));
+        tombol.setMaximumSize(new Dimension(
+                Integer.MAX_VALUE, 42
+        ));
 
-    tombol.setPreferredSize(new Dimension(200, 42));
+        tombol.setPreferredSize(new Dimension(200, 42));
 
-    tombol.setFocusPainted(false);
-    tombol.setBorderPainted(false);
-    tombol.setAlignmentX(Component.LEFT_ALIGNMENT);
+        tombol.setFocusPainted(false);
+        tombol.setBorderPainted(false);
+        tombol.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    return tombol;
-}
+        return tombol;
+    }
 
     private void buatKonten() {
 
@@ -147,12 +155,12 @@ public class MainView extends JFrame {
         );
 
         contentPanel.add(
-                halamanPlaceholder("Management Menu"),
+                new ProdukView(),
                 "Management"
         );
 
         contentPanel.add(
-                halamanPlaceholder("Riwayat Transaksi"),
+                new TransaksiView(),
                 "Riwayat"
         );
 
