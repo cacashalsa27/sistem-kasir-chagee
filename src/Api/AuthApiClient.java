@@ -1,8 +1,6 @@
-
 package Api;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.net.URI;
@@ -13,86 +11,38 @@ import java.util.Map;
 import model.Session;
 
 public class AuthApiClient {
-
     private static final String BASE =
-            "http://localhost/sistem-kasir-chagee/public";
-
+            "http://localhost/sistemkasir-changee-tier-php/public/index.php?url=";
     private final HttpClient http = HttpClient.newHttpClient();
     private final Gson gson = new Gson();
 
     public JsonObject login(String username, String password) throws Exception {
-        String body = gson.toJson(
-                Map.of("username", username, "password", password)
-        );
-
-        return kirim(
-                request("/auth")
-                        .POST(HttpRequest.BodyPublishers.ofString(body))
-        ).getAsJsonObject("data");
+        String body = gson.toJson(Map.of("username", username, "password", password));
+        return kirim(request("auth")
+                .POST(HttpRequest.BodyPublishers.ofString(body))).getAsJsonObject("data");
     }
 
     public JsonObject dashboard() throws Exception {
-        return kirim(
-                request("/dashboard").GET()
-        ).getAsJsonObject("data");
+        return kirim(request("dashboard").GET()).getAsJsonObject("data");
     }
 
     public void logout(String token) throws Exception {
-        kirim(
-                request("/auth/0")
-                        .setHeader("X-Token", token)
-                        .DELETE()
-        );
+        kirim(request("auth/0").setHeader("X-Token", token).DELETE());
     }
 
     private HttpRequest.Builder request(String path) {
-        HttpRequest.Builder builder = HttpRequest.newBuilder()
-                .uri(URI.create(BASE + path))
-                .header("Content-Type", "application/json")
-                .header("Accept", "application/json");
-
-        if (Session.aktif()) {
-            builder.header("X-Token", Session.getToken());
-        }
-
-        return builder;
+        HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(BASE + path))
+                .header("Content-Type", "application/json");
+        if (Session.aktif()) b.header("X-Token", Session.getToken());
+        return b;
     }
 
-    private JsonObject kirim(HttpRequest.Builder builder) throws Exception {
-
-        HttpResponse<String> response = http.send(
-                builder.build(),
-                HttpResponse.BodyHandlers.ofString()
-        );
-
-        String responseBody = response.body();
-
-        JsonElement element;
-
-        try {
-            element = gson.fromJson(responseBody, JsonElement.class);
-        } catch (Exception e) {
-            throw new IOException(
-                    "Respons server bukan JSON: " + responseBody
-            );
+    private JsonObject kirim(HttpRequest.Builder b) throws Exception {
+        HttpResponse<String> res = http.send(b.build(), HttpResponse.BodyHandlers.ofString());
+        JsonObject json = gson.fromJson(res.body(), JsonObject.class);
+        if (res.statusCode() != 200) {
+            throw new IOException(json.get("message").getAsString());
         }
-
-        if (element == null || !element.isJsonObject()) {
-            throw new IOException(
-                    "Format respons server tidak sesuai: " + responseBody
-            );
-        }
-
-        JsonObject json = element.getAsJsonObject();
-
-        if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            String message = json.has("message")
-                    ? json.get("message").getAsString()
-                    : responseBody;
-
-            throw new IOException(message);
-        }
-
         return json;
     }
 }
