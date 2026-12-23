@@ -9,6 +9,7 @@ public class MainView extends JFrame {
     private JPanel contentPanel;
 
     private JButton tombolAktif;
+    private DashboardView dashboardView;
 
     private final Color warnaSidebar = new Color(25, 45, 75);
     private final Color warnaAktif = new Color(38, 105, 190);
@@ -65,7 +66,10 @@ public class MainView extends JFrame {
             );
 
             if (pilihan == JOptionPane.YES_OPTION) {
-                System.exit(0);
+                dashboardView.logout(() -> {
+                    dispose();
+                    new LoginView().setVisible(true);
+                });
             }
         });
 
@@ -95,6 +99,10 @@ public class MainView extends JFrame {
         tombol.addActionListener(e -> {
 
             cardLayout.show(contentPanel, halaman);
+
+            if (halaman.equals("Dashboard")) {
+                dashboardView.muat();
+            }
 
             if (tombolAktif != null) {
                 tombolAktif.setBackground(warnaSidebar);
@@ -144,10 +152,8 @@ public class MainView extends JFrame {
         cardLayout = new CardLayout();
         contentPanel = new JPanel(cardLayout);
 
-        contentPanel.add(
-                halamanPlaceholder("Dashboard"),
-                "Dashboard"
-        );
+        dashboardView = new DashboardView();
+        contentPanel.add(dashboardView, "Dashboard");
 
         contentPanel.add(
                 new KasirView(),
@@ -167,18 +173,5 @@ public class MainView extends JFrame {
         add(contentPanel, BorderLayout.CENTER);
 
         cardLayout.show(contentPanel, "Dashboard");
-    }
-
-    private JPanel halamanPlaceholder(String judul) {
-
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(new Color(242, 245, 249));
-
-        JLabel label = new JLabel(judul, SwingConstants.CENTER);
-        label.setFont(new Font("Arial", Font.BOLD, 28));
-
-        panel.add(label, BorderLayout.CENTER);
-
-        return panel;
     }
 }
